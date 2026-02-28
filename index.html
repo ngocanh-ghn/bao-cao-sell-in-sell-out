@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Báo cáo sell in</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="filter-container">
+        <div class="filter-section">
+            <div class="filter-group">
+                <label class="filter-label">Loại lọc:</label>
+                <select id="filterType" onchange="toggleDateFilters()">
+                    <option value="day">Theo ngày</option>
+                    <option value="week">Theo tuần</option>
+                   <option value="month" selected>Theo tháng</option>
+                    <option value="range">Theo khoảng</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Gộp KV:</label>
+                <select id="groupByArea">
+                    <option value="true">Có</option>
+                    <option value="false">Không</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Nhóm KV:</label>
+                <select id="groupByKV">
+                    <option value="true">Có</option>
+                    <option value="false">Không</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Nhóm tỉnh:</label>
+                <select id="groupByTinh">
+                    <option value="true">Có</option>
+                    <option value="false">Không</option>
+                </select>
+            </div>
+            
+            <div class="filter-group" id="dayFilter">
+                <label class="filter-label">Ngày:</label>
+                <input type="date" id="selectedDay" value="">
+            </div>
+            
+            <div class="filter-group" id="weekFilter" style="display: none;">
+                <label class="filter-label">Tuần:</label>
+                <input type="week" id="selectedWeek">
+            </div>
+            
+            <div class="filter-group" id="monthFilter" style="display: none;">
+                <label class="filter-label">Tháng:</label>
+                <input type="month" id="selectedMonth">
+            </div>
+            
+            <div class="filter-group" id="rangeFilter" style="display: none;">
+                <label class="filter-label">Khoảng:</label>
+                <div class="date-range">
+                    <input type="date" id="startDate">
+                    <span>đến</span>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+        </div>
+        
+        <div class="drilldown-section">
+            <div class="filter-group">
+                <label class="filter-label">Phân cấp:</label>
+                <div class="drilldown-container">
+                    <div class="drilldown-select">
+                        <select id="drilldownSelect" onchange="applyDrilldownSelection()">
+                            <option value="all">Tất cả</option>
+                        </select>
+                        <div class="drilldown-dropdown" id="drilldownDropdown">
+                            <!-- Nội dung drilldown sẽ được thêm bằng JavaScript -->
+                        </div>
+                    </div>
+                    <button class="clear-drilldown" onclick="clearDrilldownSelection()" title="Xóa lọc">✕</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filter-controls">
+            <button class="filter-button" onclick="applyFilter()">Áp dụng</button>
+            <button class="filter-button" onclick="resetFilter()" style="background-color: #757575;">Xóa</button>
+            <button class="control-button" onclick="expandAll()" style="background-color: #4CAF50;">Mở rộng</button>
+            <button class="control-button" onclick="collapseAll()" style="background-color: #2196F3;">Miền</button>
+            <button class="control-button" onclick="expandMiengroupOnly()" style="background-color: #FF9800;">Khu vực</button>
+            <button class="control-button" onclick="expandKhuVucOnly()" style="background-color: #9C27B0;">Tỉnh</button>
+        </div>
+    </div>
+    
+    <div id="loading" class="loading" style="display: none;">
+        Đang tải dữ liệu...
+    </div>
+    
+    <div id="error" class="error" style="display: none;"></div>
+    
+    <div id="summary" class="summary" style="display: none;"></div>
+    
+    <div class="table-container">
+        <table id="salesTable">
+            <caption>Báo cáo sell in</caption>
+            <thead id="tableHeader">
+                <tr>
+                    <th>NPP</th>
+                    <th>Doanh số</th>
+                    <th>Chiết khấu</th>
+                    <th>Trả lại</th>
+                    <th>Giảm</th>
+                    <th>Doanh thu</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Dữ liệu sẽ được thêm vào đây bằng JavaScript -->
+            </tbody>
+            <tfoot id="tableFooter">
+                <!-- Tổng cộng sẽ được tính toán tự động -->
+            </tfoot>
+        </table>
+    </div>
+    
+    <!-- Nút Back to Top -->
+    <button id="backToTop" class="back-to-top" title="Lên đầu trang">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+    <script src="utils.js"></script>
+    <script src="data-processor.js"></script>
+    <script src="renderer.js"></script>
+    <script src="drilldown.js"></script>
+    <script src="scroll.js"></script>
+    <script src="main.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>
